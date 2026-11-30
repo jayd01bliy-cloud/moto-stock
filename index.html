@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="MotoStock Rwanda - Application yo gucunga stock, POS, n'amadeni ya pièces za moto mu Rwanda (100% Offline & Online)." />
+  <title>MotoStock Rwanda | Stock, POS &amp; Amadeni</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. INDUSTRIAL DARK & AMBER DESIGN SYSTEM (100% OFFLINE / ZERO CDNs)
+       ========================================================================== */
+    :root {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1d2842;
+      --bg-input: #0b111e;
+      --border: #26324d;
+      --border-focus: #f59e0b;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+
+      --emerald-400: #34d399;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+
+      --rose-400: #fb7185;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-bg: rgba(244, 63, 94, 0.15);
+
+      --blue-400: #60a5fa;
+      --blue-600: #2563eb;
+      --blue-bg: rgba(59, 130, 246, 0.15);
+
+      --purple-400: #c084fc;
+      --purple-bg: rgba(168, 85, 247, 0.15);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 82px;
+    }
+
+    @media (min-width: 820px) {
+      body { padding-bottom: 16px; }
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+    /* ==========================================================================
+       2. TOP BAR & NAVIGATION
+       ========================================================================== */
+    .topbar {
+      background: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--amber-400), var(--amber-600));
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span { color: var(--amber-400); }
+
+    .brand-tag {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .brand-tag { display: block; }
+      .brand-name { font-size: 1.22rem; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .net-online {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--emerald-400);
+    }
+
+    .net-offline {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber-400);
+    }
+
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .net-online .net-dot { background: var(--emerald-400); box-shadow: 0 0 8px var(--emerald-400); }
+    .net-offline .net-dot { background: var(--amber-400); }
+
+    /* Desktop Tabs */
+    .desktop-nav {
+      display: none;
+      background: var(--bg-body);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav { display: block; }
+    }
+
+    .desktop-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-list { display: flex; gap: 4px; }
+
+    .d-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .d-tab:hover { color: var(--text-primary); }
+
+    .d-tab.active {
+      color: var(--amber-400);
+      border-bottom-color: var(--amber-400);
+      font-weight: 800;
+    }
+
+    .pill-badge {
+      background: var(--rose-600);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    .pill-badge.amber {
+      background: var(--amber-500);
+      color: #090d16;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-nav { display: none; }
+    }
+
+    .m-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 2px;
+      border-radius: 10px;
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+      gap: 3px;
+    }
+
+    .m-tab.active {
+      color: var(--amber-400);
+      background: var(--amber-bg);
+      font-weight: 800;
+    }
+
+    .m-badge {
+      position: absolute;
+      top: 2px;
+      right: 18%;
+      background: var(--rose-600);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .m-badge.amber {
+      background: var(--amber-500);
+      color: #090d16;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT, CARDS, BUTTONS & FORMS
+       ========================================================================== */
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px;
+      flex: 1;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeSlide 0.18s ease-out; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .page-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .page-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons (Large Touch Targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 800;
+      transition: transform 0.1s, background-color 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-amber { background: var(--amber-500); color: #090d16; }
+    .btn-amber:hover { background: var(--amber-400); }
+    .btn-emerald { background: var(--emerald-600); color: #fff; }
+    .btn-emerald:hover { background: var(--emerald-500); }
+    .btn-rose { background: var(--rose-600); color: #fff; }
+    .btn-rose:hover { background: var(--rose-500); }
+    .btn-blue { background: var(--blue-600); color: #fff; }
+    .btn-blue:hover { background: #3b82f6; }
+    .btn-ghost { background: var(--bg-card-hover); color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--text-muted); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-body { padding: 16px; }
+    .card-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .kpi-card.clickable { cursor: pointer; }
+    .kpi-card.clickable:hover { border-color: var(--amber-500); transform: translateY(-2px); }
+
+    .kpi-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .kpi-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+      .col-span-2 { grid-column: span 2; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus {
+      border-color: var(--amber-500);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-strip {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-box .input { padding-left: 38px; }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .tag-slate { background: #1e293b; color: #cbd5e1; }
+    .tag-amber { background: var(--amber-bg); color: var(--amber-400); }
+    .tag-emerald { background: var(--emerald-bg); color: var(--emerald-400); }
+    .tag-rose { background: var(--rose-bg); color: var(--rose-400); }
+    .tag-blue { background: var(--blue-bg); color: var(--blue-400); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple-400); }
+
+    /* ==========================================================================
+       4. POS (GURISHA) & CREDIT PANEL
+       ========================================================================== */
+    .pos-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .pos-wrap {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .pos-left { flex: 1; }
+      .pos-right {
+        width: 410px;
+        position: sticky;
+        top: 112px;
+      }
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .parts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1220px) {
+      .parts-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .part-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .part-card:hover {
+      border-color: var(--amber-500);
+      background: var(--bg-card-hover);
+    }
+
+    .part-card:active { transform: scale(0.98); }
+
+    .part-card.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pay-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-input);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .pay-btn.selected {
+      background: var(--amber-500);
+      border-color: var(--amber-400);
+      color: #090d16;
+    }
+
+    .pay-btn.selected-credit {
+      background: var(--rose-600);
+      border-color: var(--rose-400);
+      color: #ffffff;
+    }
+
+    .credit-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .credit-box.show { display: flex; }
+
+    /* ==========================================================================
+       5. TABLES, DEBTOR CARDS & MODALS
+       ========================================================================== */
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-surface);
+      padding: 12px 14px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+
+    .row-item {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-item:last-child { border-bottom: none; }
+
+    /* Debtor Card */
+    .debt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rose-500);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .debt-card.paid {
+      border-left-color: var(--emerald-500);
+      opacity: 0.85;
+    }
+
+    .debt-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+      animation: fadeSlide 0.16s ease-out;
+    }
+
+    .modal-top {
+      background: var(--bg-surface);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-content {
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-bottom {
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toasts */
+    .toast-area {
+      position: fixed;
+      bottom: 86px;
+      left: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .toast-area {
+        bottom: 22px;
+        left: auto;
+        width: 370px;
+      }
+    }
+
+    .toast-msg {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber-500);
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-modal);
+      pointer-events: auto;
+      transition: opacity 0.25s;
+    }
+
+    .toast-msg.success { border-left-color: var(--emerald-500); }
+    .toast-msg.error { border-left-color: var(--rose-500); }
+
+    /* Print Receipt */
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-print-box, #receipt-print-box * {
+        visibility: visible;
+        color: #000 !important;
+        background: #fff !important;
+      }
+      #receipt-print-box {
+        position: fixed;
+        inset: 0;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">MotoStock <span>Rwanda</span></div>
+          <div class="brand-tag">Ububiko, Gurisha (POS) &amp; Amadeni • 100% Offline</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="net-status-btn" class="net-pill net-online" onclick="toggleOfflineTest()" title="Kanda ugerageze uko ikora nta internet">
+          <span class="net-dot"></span>
+          <span id="net-status-txt">Online</span>
+        </button>
+
+        <button class="btn btn-amber btn-sm" onclick="switchTab('backup')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Bika / App</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <div class="desktop-nav-inner">
+        <div class="nav-list">
+          <button class="d-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Incamake
+          </button>
+          <button class="d-tab" data-tab="pos" onclick="switchTab('pos')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Gurisha (POS)
+            <span id="d-cart-badge" class="pill-badge amber" style="display:none;">0</span>
+          </button>
+          <button class="d-tab" data-tab="debts" onclick="switchTab('debts')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Amadeni (Credit)
+            <span id="d-debt-badge" class="pill-badge" style="display:none;">0</span>
+          </button>
+          <button class="d-tab" data-tab="inventory" onclick="switchTab('inventory')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Stock (Ububiko)
+          </button>
+          <button class="d-tab" data-tab="sales" onclick="switchTab('sales')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Amateka y'Ibyagurishijwe
+          </button>
+          <button class="d-tab" data-tab="backup" onclick="switchTab('backup')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Bika / Samsung &amp; PC
+          </button>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">
+          Byabitswe: <strong id="last-save-lbl" style="color:var(--emerald-400);">Ubu ngubu</strong>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Stack -->
+  <div id="toast-area" class="toast-area"></div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- 1. DASHBOARD (INCAKE) -->
+    <section id="view-dashboard" class="view active">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Incamake y'Ubucuruzi</h1>
+          <p class="page-sub">Agaciro ka stock, ibyacurujwe uyu munsi, inyungu, n'amadeni y'abakiriya.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-amber" onclick="switchTab('pos')">+ Gurisha (POS)</button>
+          <button class="btn btn-rose" onclick="switchTab('debts')">Reba Amadeni</button>
+          <button class="btn btn-ghost" onclick="openPartModal()">+ Pièce Nshya</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-lbl">Agaciro ka Stock Yose</div>
+            <div id="kpi-stock-val" class="kpi-val" style="color:var(--blue-400);">0 RWF</div>
+            <div id="kpi-stock-sub" class="kpi-sub">Pièces 0 ziri muri stock</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--blue-bg); color:var(--blue-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-lbl">Cash &amp; MoMo Uyu Munsi</div>
+            <div id="kpi-today-cash" class="kpi-val" style="color:var(--emerald-400);">0 RWF</div>
+            <div id="kpi-today-orders" class="kpi-sub">Inyemezabuguzi 0 uyu munsi</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--emerald-bg); color:var(--emerald-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-lbl">Inyungu Y'Uyu Munsi</div>
+            <div id="kpi-today-profit" class="kpi-val" style="color:var(--amber-400);">0 RWF</div>
+            <div class="kpi-sub">Inyungu ku byagurishijwe</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--amber-bg); color:var(--amber-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card clickable" onclick="switchTab('debts')">
+          <div>
+            <div class="kpi-lbl">Amadeni Atarishyurwa</div>
+            <div id="kpi-debt-total" class="kpi-val" style="color:var(--rose-400);">0 RWF</div>
+            <div id="kpi-debt-sub" class="kpi-sub" style="color:var(--rose-400); font-weight:700;">Abakiriya 0 &rarr;</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--rose-bg); color:var(--rose-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card clickable" onclick="jumpToLowStock()">
+          <div>
+            <div class="kpi-lbl">Pièces Zenda Gushira</div>
+            <div id="kpi-low-count" class="kpi-val" style="color:var(--purple-400);">0</div>
+            <div class="kpi-sub">Kanda uzirebe zose &rarr;</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--purple-bg); color:var(--purple-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Low Stock Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span style="color:var(--amber-400);">&#9888;</span> Pièces Zikeneye Kurangurwa</h2>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('inventory')">Stock Yose</button>
+          </div>
+          <div id="dash-low-list" style="max-height:330px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Top Unpaid Debts Preview -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span style="color:var(--rose-400);">&#128179;</span> Abafite Amadeni Atarishyurwa</h2>
+            <button class="btn btn-ghost btn-sm" onclick="switchTab('debts')">Amadeni Yose</button>
+          </div>
+          <div id="dash-debt-list" style="max-height:330px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. POS (GURISHA) -->
+    <section id="view-pos" class="view">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Gurisha Pièces (POS)</h1>
+          <p class="page-sub">Hitamo pièce, uhitemo niba yishyuye Cash/MoMo cyangwa afashe ku Ideni (Credit).</p>
+        </div>
+      </div>
+
+      <div class="pos-wrap">
+        <div class="pos-left">
+          <div class="filter-strip">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="pos-search" class="input" oninput="renderPOS()" placeholder="Shaka izina rya pièce cyangwa kode..." />
+            </div>
+            <select id="pos-model-filter" class="input" style="max-width:210px;" onchange="renderPOS()">
+              <option value="ALL">Moto Zose (All Models)</option>
+              <option value="Boxer BM150">Boxer BM150</option>
+              <option value="TVS HLX 150">TVS HLX 150</option>
+              <option value="Haojue Express">Haojue Express</option>
+              <option value="Bajaj Discover">Bajaj Discover</option>
+              <option value="Universal / Zose">Universal / Zose</option>
+            </select>
+          </div>
+
+          <div id="pos-grid" class="parts-grid"></div>
+        </div>
+
+        <!-- Cart & Checkout -->
+        <div class="pos-right card">
+          <div class="card-head" style="background:var(--bg-surface); border-radius:15px 15px 0 0;">
+            <h2 class="card-title"><span style="color:var(--amber-400);">&#128722;</span> Agatebo k'Umukiriya</h2>
+            <button onclick="clearCart()" style="color:var(--rose-400); font-size:0.76rem; font-weight:700;">Siba byose</button>
+          </div>
+
+          <div id="pos-cart" style="max-height:240px; overflow-y:auto; padding:10px 16px;"></div>
+
+          <div style="padding:14px 16px; background:var(--bg-surface); border-top:1px solid var(--border); border-radius:0 0 15px 15px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;">
+              <span>Umubare wa Pièces:</span>
+              <strong id="cart-count" style="color:var(--text-primary);">0</strong>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border); margin-bottom:12px;">
+              <span style="font-weight:800; font-size:0.95rem;">IGITERANYO:</span>
+              <span id="cart-total" style="font-weight:900; font-size:1.3rem; color:var(--emerald-400);">0 RWF</span>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="field" style="margin-bottom:10px;">
+              <label>Uburyo bwo Kwishyura</label>
+              <div class="pay-methods">
+                <button type="button" class="pay-btn selected" data-pay="MTN MoMo" onclick="selectPaymentMethod('MTN MoMo')">MTN MoMo</button>
+                <button type="button" class="pay-btn" data-pay="Cash" onclick="selectPaymentMethod('Cash')">Cash (Mu ntoki)</button>
+                <button type="button" class="pay-btn" data-pay="Airtel Money" onclick="selectPaymentMethod('Airtel Money')">Airtel Money</button>
+                <button type="button" class="pay-btn" data-pay="Ideni (Credit)" onclick="selectPaymentMethod('Ideni (Credit)')">Ideni (Credit)</button>
+              </div>
+            </div>
+
+            <!-- Regular Customer Input (for Cash/MoMo) -->
+            <div id="regular-cust-box" class="field" style="margin-bottom:12px;">
+              <label>Umukiriya / Plaque (Si itegeko)</label>
+              <input type="text" id="pos-reg-customer" class="input" placeholder="Urugero: Jean Paul / RG 452 B" />
+            </div>
+
+            <!-- Dedicated Ideni (Credit) Inputs -->
+            <div id="credit-fields-box" class="credit-box">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--rose-400);">
+                &#9888; AMAKURU Y'UFASHE IDENI (CREDIT)
+              </div>
+              <div class="field">
+                <label>Izina ry'Umukiriya (Ni itegeko) *</label>
+                <input type="text" id="cred-name" class="input" placeholder="Urugero: Niyonzima Eric" />
+              </div>
+              <div class="field">
+                <label>Nimero ya Telefone (Ni itegeko) *</label>
+                <input type="tel" id="cred-phone" class="input" placeholder="Urugero: 0788123456" />
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label>Advance / Ayatanze mbere (RWF)</label>
+                  <input type="number" id="cred-advance" class="input" min="0" step="100" value="0" oninput="updateCreditRemainingPreview()" />
+                </div>
+                <div class="field">
+                  <label>Itariki yo Kwishyura</label>
+                  <input type="date" id="cred-due" class="input" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Icyitonderwa / Plaque (Note)</label>
+                <input type="text" id="cred-note" class="input" placeholder="Urugero: Moto RG 214 A - Azishyura ku wa 5" />
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; padding-top:4px; border-top:1px dashed rgba(244,63,94,0.35);">
+                <span style="color:var(--text-secondary);">Ideni risigaye kwishyurwa:</span>
+                <strong id="cred-balance-preview" style="color:var(--rose-400);">0 RWF</strong>
+              </div>
+            </div>
+
+            <button id="checkout-btn" class="btn btn-emerald btn-block" style="margin-top:12px; padding:13px;" onclick="submitSale()">
+              &#10004; Emeza Igurisha &amp; Kora Fagitire
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AMADENI (DEDICATED CREDIT MANAGEMENT) -->
+    <section id="view-debts" class="view">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Gucunga Amadeni (Credit)</h1>
+          <p class="page-sub">Kurikirana abakiriya bafashe pièces ku ideni, wakire ubwishyu, cyangwa wohereze ubutumwa kuri WhatsApp.</p>
+        </div>
+        <button class="btn btn-amber" onclick="switchTab('pos'); selectPaymentMethod('Ideni (Credit)');">+ Andika Ideni Rishya</button>
+      </div>
+
+      <!-- Summary Banner -->
+      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-lbl">Amadeni Yose Atarishyurwa</div>
+            <div id="debt-kpi-unpaid" class="kpi-val" style="color:var(--rose-400);">0 RWF</div>
+            <div id="debt-kpi-count" class="kpi-sub">Amadeni 0 atararangira</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--rose-bg); color:var(--rose-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-lbl">Ayamaze Kwishyurwa ku Madeni</div>
+            <div id="debt-kpi-collected" class="kpi-val" style="color:var(--emerald-400);">0 RWF</div>
+            <div class="kpi-sub">Amafaranga yagaruwe</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--emerald-bg); color:var(--emerald-400);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Debts -->
+      <div class="filter-strip">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="debt-search" class="input" oninput="renderDebts()" placeholder="Shaka izina ry'umukiriya cyangwa nimero ya telefone..." />
+        </div>
+        <select id="debt-filter-status" class="input" style="max-width:230px;" onchange="renderDebts()">
+          <option value="UNPAID">Atarishyurwa Gusa (Unpaid)</option>
+          <option value="ALL">Amadeni Yose (All)</option>
+          <option value="PAID">Ayishyuwe Yose (Paid)</option>
+        </select>
+      </div>
+
+      <div id="debts-list" class="grid-2"></div>
+    </section>
+
+    <!-- 4. INVENTORY (STOCK / UBUBIKO) -->
+    <section id="view-inventory" class="view">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Ububiko bwa Pièces (Stock)</h1>
+          <p class="page-sub">Ongeramo pièces nshya, hindura ibiciro cyangwa wongereho stock nshya.</p>
+        </div>
+        <button class="btn btn-amber" onclick="openPartModal()">+ Ongeramo Pièce Nshya</button>
+      </div>
+
+      <div class="filter-strip">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="inv-search" class="input" oninput="renderInventory()" placeholder="Shaka izina rya pièce cyangwa kode (SKU)..." />
+        </div>
+        <select id="inv-model-filter" class="input" style="max-width:210px;" onchange="renderInventory()">
+          <option value="ALL">Moto Zose (All Models)</option>
+          <option value="Boxer BM150">Boxer BM150</option>
+          <option value="TVS HLX 150">TVS HLX 150</option>
+          <option value="Haojue Express">Haojue Express</option>
+          <option value="Bajaj Discover">Bajaj Discover</option>
+          <option value="Universal / Zose">Universal / Zose</option>
+        </select>
+        <label style="display:inline-flex; align-items:center; gap:8px; padding:10px 14px; background:var(--rose-bg); border:1px solid rgba(244,63,94,0.35); border-radius:10px; font-size:0.82rem; font-weight:800; color:var(--rose-400); cursor:pointer;">
+          <input type="checkbox" id="inv-low-only" onchange="renderInventory()" style="width:16px; height:16px;" />
+          Ibishize gusa (Low Stock)
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Pièce &amp; Kode</th>
+                <th>Ubwoko bwa Moto</th>
+                <th class="text-right">Ikiguzi (Buy)</th>
+                <th class="text-right">Igiciro (Sell)</th>
+                <th class="text-center">Muri Stock</th>
+                <th class="text-right">Ibikorwa</th>
+              </tr>
+            </thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SALES HISTORY (AMATEKA Y'IBYAGURISHIJWE) -->
+    <section id="view-sales" class="view">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Amateka y'Ibyagurishijwe</h1>
+          <p class="page-sub">Reba inyemezabuguzi zose, inyungu wabonye, cyangwa wohereze fagitire kuri WhatsApp.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="date" id="sales-date-filter" class="input" style="width:auto;" onchange="renderSalesHistory()" />
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sales-date-filter').value=''; renderSalesHistory();">Byose</button>
+        </div>
+      </div>
+
+      <div id="sales-history-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+
+    <!-- 6. BACKUP & INSTALL GUIDE -->
+    <section id="view-backup" class="view">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Bika Amakuru &amp; Install kuri Samsung / Windows</h1>
+          <p class="page-sub">Amakuru yawe yose abikwa ako kanya muri iyi mashini na nta internet ihari.</p>
+        </div>
+      </div>
+
+      <div id="pwa-install-banner" class="card card-body" style="display:none; margin-bottom:18px; background:var(--amber-bg); border-color:var(--amber-500);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <h3 style="font-size:1rem; font-weight:900; color:var(--amber-400);">Iyi mashini yemera kwishyiramo App ako kanya!</h3>
+            <p style="font-size:0.84rem; color:var(--text-secondary);">Kanda buto iri iburyo uyishyire kuri écran ya Samsung cyangwa kuri Desktop ya Windows.</p>
+          </div>
+          <button class="btn btn-amber" onclick="triggerNativePWAInstall()">Install MotoStock Rwanda</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card card-body">
+          <h3 style="font-size:1rem; font-weight:800; color:var(--blue-400); margin-bottom:8px;">1. Kuramo Dosiye ya Backup (Export .json)</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+            Kora dosiye ibitse stock yawe yose, ibyacurujwe, n'amadeni. Yiyohereze kuri WhatsApp cyangwa Bluetooth uyishyire kuri Windows laptop cyangwa indi Samsung phone.
+          </p>
+          <button class="btn btn-blue btn-block" onclick="exportBackupJSON()">&#11015; Kuramo Backup (.json)</button>
+        </div>
+
+        <div class="card card-body">
+          <h3 style="font-size:1rem; font-weight:800; color:var(--emerald-400); margin-bottom:8px;">2. Injiza Amakuru Yavuye ahandi (Restore / Import)</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+            Hitamo dosiye ya <strong>MotoStock_Rwanda_Backup.json</strong> wakuye kuri telefone cyangwa mudasobwa kugira ngo amakuru yose ahite agaruka hano.
+          </p>
+          <label class="btn btn-emerald btn-block" style="cursor:pointer;">
+            &#11014; Hitamo Dosiye ya Backup (.json)
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card card-body">
+          <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+            <span class="tag tag-blue">SAMSUNG ANDROID</span> Uko uyishyira kuri Telefone ya Samsung
+          </h3>
+          <ol style="padding-left:20px; font-size:0.84rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:7px;">
+            <li>Fungura link yawe ya GitHub Pages (<strong>https://...github.io/...</strong>) muri <strong>Google Chrome</strong> cyangwa <strong>Samsung Internet</strong>.</li>
+            <li>Kanda ku tudomo dutatu <strong>(&vellip;)</strong> turi hejuru iburyo.</li>
+            <li>Hitamo <strong>"Install app"</strong> cyangwa <strong>"Add to Home screen"</strong>.</li>
+            <li>Emeza <strong>"Install"</strong>. Iraboneka kuri écran ya Samsung nk'izindi apps zose kandi ikore <strong>100% nta internet</strong>!</li>
+          </ol>
+        </div>
+
+        <div class="card card-body">
+          <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+            <span class="tag tag-emerald">WINDOWS LAPTOP</span> Uko uyishyira kuri Mudasobwa ya Windows
+          </h3>
+          <ol style="padding-left:20px; font-size:0.84rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:7px;">
+            <li>Fungura link yawe ya GitHub Pages muri <strong>Google Chrome</strong> cyangwa <strong>Microsoft Edge</strong>.</li>
+            <li>Hejuru iburyo mu mwanya wandikwamo link (*Address Bar*), kanda akamenyetso ka <strong>Install MotoStock Rwanda</strong>.</li>
+            <li>Cyangwa ukande utudomo dutatu <strong>(&vellip;) &rarr; Apps &rarr; Install this site as an app</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card card-body" style="background:var(--rose-bg); border-color:rgba(244,63,94,0.35); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h4 style="font-size:0.9rem; font-weight:800; color:var(--rose-400);">Gusubiza ku Makuru y'Ibanze (Reset Demo Data)</h4>
+          <p style="font-size:0.78rem; color:var(--text-secondary);">Ibi bisubizaho pièces 10 z'urugero n'amadeni 2 y'urugero.</p>
+        </div>
+        <button class="btn btn-rose btn-sm" onclick="openConfirm('Subizaho Amakuru y\'Urugero?', 'Uremeza ko ushaka gusiba amakuru yose ugasubizaho urutonde rwa pièces z\'urugero?', resetDemo)">
+          Subizaho Urugero
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="mobile-nav">
+    <button class="m-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>Incamake</span>
+    </button>
+    <button class="m-tab" data-tab="pos" onclick="switchTab('pos')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Gurisha</span>
+      <span id="m-cart-badge" class="m-badge amber" style="display:none;">0</span>
+    </button>
+    <button class="m-tab" data-tab="debts" onclick="switchTab('debts')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Amadeni</span>
+      <span id="m-debt-badge" class="m-badge" style="display:none;">0</span>
+    </button>
+    <button class="m-tab" data-tab="inventory" onclick="switchTab('inventory')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>Stock</span>
+    </button>
+    <button class="m-tab" data-tab="sales" onclick="switchTab('sales')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Amateka</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Add / Edit Part Modal -->
+  <div id="part-modal" class="modal-overlay">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="part-modal-hdr" style="font-size:1rem; font-weight:800;">Ongeramo Pièce Nshya</h3>
+        <button onclick="closeModal('part-modal')" style="font-size:1.4rem; color:var(--text-muted);">&times;</button>
+      </div>
+      <form id="part-form" onsubmit="savePart(event)">
+        <div class="modal-content">
+          <input type="hidden" id="p-id" />
+          <div class="form-grid form-grid-2">
+            <div class="field col-span-2">
+              <label>Izina rya Pièce *</label>
+              <input type="text" id="p-name" class="input" required placeholder="Urugero: Kit Chaîne (Chain & Sprocket Set)" />
+            </div>
+            <div class="field">
+              <label>Ubwoko bwa Moto *</label>
+              <select id="p-model" class="input" required>
+                <option value="Boxer BM150">Boxer BM150</option>
+                <option value="TVS HLX 150">TVS HLX 150</option>
+                <option value="Haojue Express">Haojue Express</option>
+                <option value="Bajaj Discover">Bajaj Discover</option>
+                <option value="Universal / Zose">Universal / Zose</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Kode / SKU</label>
+              <input type="text" id="p-sku" class="input" placeholder="Urugero: BX-CHN-01" />
+            </div>
+            <div class="field">
+              <label>Ikiguzi cyo Kurangura (RWF) *</label>
+              <input type="number" id="p-cost" class="input" required min="0" step="50" placeholder="11000" />
+            </div>
+            <div class="field">
+              <label>Igiciro cyo Kugurisha (RWF) *</label>
+              <input type="number" id="p-price" class="input" required min="0" step="50" placeholder="14500" />
+            </div>
+            <div class="field">
+              <label>Umubare uri muri Stock *</label>
+              <input type="number" id="p-qty" class="input" required min="0" placeholder="14" />
+            </div>
+            <div class="field">
+              <label>Umubare Ntarengwa (Alert) *</label>
+              <input type="number" id="p-min" class="input" required min="1" value="5" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-bottom">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('part-modal')">Hagarika</button>
+          <button type="submit" class="btn btn-amber btn-sm">Bika Pièce</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Debt Repayment Modal (Kwishyura Ideni) -->
+  <div id="repay-modal" class="modal-overlay">
+    <div class="modal-panel" style="max-width:440px;">
+      <div class="modal-top">
+        <h3 style="font-size:1rem; font-weight:800; color:var(--emerald-400);">Kwakira Ubwishyu bw'Ideni</h3>
+        <button onclick="closeModal('repay-modal')" style="font-size:1.4rem; color:var(--text-muted);">&times;</button>
+      </div>
+      <form onsubmit="processDebtRepayment(event)">
+        <div class="modal-content" style="display:flex; flex-direction:column; gap:12px;">
+          <input type="hidden" id="repay-debt-id" />
+
+          <div style="background:var(--bg-input); padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <div id="repay-cust-name" style="font-weight:800; font-size:0.95rem;">-</div>
+            <div id="repay-cust-phone" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">-</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+              <span style="color:var(--text-muted);">Ideni risigaye kwishyurwa:</span>
+              <strong id="repay-remaining-lbl" style="color:var(--rose-400); font-size:1rem;">0 RWF</strong>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Amafaranga yishyuye ubu (RWF) *</label>
+            <input type="number" id="repay-amount" class="input" required min="100" step="50" />
+          </div>
+
+          <div class="field">
+            <label>Uburyo yishyuyemo</label>
+            <select id="repay-method" class="input">
+              <option value="MTN MoMo">MTN MoMo</option>
+              <option value="Cash">Cash (Mu ntoki)</option>
+              <option value="Airtel Money">Airtel Money</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-bottom">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('repay-modal')">Hagarika</button>
+          <button type="submit" class="btn btn-emerald btn-sm">&#10004; Emeza Ubwishyu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Receipt Modal -->
+  <div id="receipt-modal" class="modal-overlay">
+    <div class="modal-panel" style="max-width:430px;">
+      <div class="modal-top">
+        <h3 style="font-size:1rem; font-weight:800;">Inyemezabuguzi (Receipt)</h3>
+        <button onclick="closeModal('receipt-modal')" style="font-size:1.4rem; color:var(--text-muted);">&times;</button>
+      </div>
+      <div id="receipt-print-box" class="modal-content" style="font-size:0.84rem;">
+        <div style="text-align:center; border-bottom:1px dashed var(--border); padding-bottom:12px; margin-bottom:12px;">
+          <div style="font-weight:900; font-size:1.15rem; color:var(--amber-400);">MOTOSTOCK RWANDA</div>
+          <div style="font-size:0.74rem; color:var(--text-muted);">Pièces za Moto • Kigali, Rwanda</div>
+          <div id="rec-id" style="font-family:monospace; font-weight:800; margin-top:4px;">#INV-0000</div>
+          <div id="rec-date" style="font-size:0.74rem; color:var(--text-muted);"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:10px;">
+          <div>Umukiriya: <strong id="rec-cust">-</strong></div>
+          <div>Ubwishyu: <strong id="rec-pay">-</strong></div>
+        </div>
+
+        <div id="rec-items" style="border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:10px 0; margin-bottom:10px; display:flex; flex-direction:column; gap:6px;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:1.05rem; font-weight:900;">
+          <span>IGITERANYO:</span>
+          <span id="rec-total" style="color:var(--emerald-400);">0 RWF</span>
+        </div>
+
+        <div id="rec-credit-summary" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:var(--rose-bg); border:1px solid rgba(244,63,94,0.35); font-size:0.78rem;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Ayatanzwe mbere (Advance):</span>
+            <strong id="rec-paid-amt">0 RWF</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px; color:var(--rose-400);">
+            <span>IDENI RISIGAYE:</span>
+            <strong id="rec-bal-amt">0 RWF</strong>
+          </div>
+        </div>
+
+        <p style="text-align:center; font-size:0.74rem; color:var(--text-muted); margin-top:14px;">
+          Murakoze guhaha iwacu! Urugendo ruhire.
+        </p>
+      </div>
+      <div class="modal-bottom">
+        <button class="btn btn-ghost btn-sm" onclick="window.print()">Printa</button>
+        <button class="btn btn-emerald btn-sm" onclick="copyReceiptWhatsApp()">&#128203; Koporora (WhatsApp)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Custom Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-panel" style="max-width:390px;">
+      <div class="modal-top">
+        <h3 id="conf-title" style="font-size:1rem; font-weight:800;">Emeza Igikorwa</h3>
+        <button onclick="closeModal('confirm-modal')" style="font-size:1.4rem; color:var(--text-muted);">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p id="conf-msg" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+      </div>
+      <div class="modal-bottom">
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('confirm-modal')">Oya</button>
+        <button id="conf-yes-btn" class="btn btn-rose btn-sm">Yego, Emeza</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. REALISTIC RWANDAN MOTO SPARE PARTS SEED DATA
+    const SEED_PARTS = [
+      { id: 'pt-1', name: 'Kit Chaîne (Chain & Sprocket Set)', model: 'Boxer BM150', sku: 'BX-CHN-01', cost: 11000, price: 14500, qty: 14, minQty: 5 },
+      { id: 'pt-2', name: 'Plaquettes de frein (Brake Pads)', model: 'TVS HLX 150', sku: 'TV-BRK-02', cost: 2500, price: 4000, qty: 20, minQty: 6 },
+      { id: 'pt-3', name: 'Câble d\'embrayage (Clutch Cable)', model: 'Boxer BM150', sku: 'BX-CLB-03', cost: 1500, price: 2500, qty: 4, minQty: 5 },
+      { id: 'pt-4', name: 'Bougie (Spark Plug NGK)', model: 'Universal / Zose', sku: 'UN-SPK-04', cost: 1800, price: 3000, qty: 32, minQty: 10 },
+      { id: 'pt-5', name: 'Pneu Arrière 3.00-18 (Rear Tire)', model: 'Boxer BM150', sku: 'BX-TIR-05', cost: 24500, price: 30000, qty: 3, minQty: 4 },
+      { id: 'pt-6', name: 'Chambre à air 3.00-18 (Inner Tube)', model: 'Universal / Zose', sku: 'UN-TUB-06', cost: 3500, price: 5000, qty: 16, minQty: 6 },
+      { id: 'pt-7', name: 'Huile Moteur 20W50 1L (Engine Oil)', model: 'Universal / Zose', sku: 'UN-OIL-07', cost: 4200, price: 5500, qty: 26, minQty: 8 },
+      { id: 'pt-8', name: 'Filtre à air (Air Filter)', model: 'TVS HLX 150', sku: 'TV-AIR-08', cost: 2200, price: 3500, qty: 9, minQty: 4 },
+      { id: 'pt-9', name: 'Rétroviseurs (Side Mirrors Pair)', model: 'Haojue Express', sku: 'HJ-MIR-09', cost: 3500, price: 5500, qty: 11, minQty: 4 },
+      { id: 'pt-10', name: 'Ampoule Phare H4 (Headlight Bulb)', model: 'Bajaj Discover', sku: 'BJ-BLB-10', cost: 2000, price: 3500, qty: 2, minQty: 5 }
+    ];
+
+    const KEYS = {
+      PARTS: 'motostock_rw_v3_parts',
+      SALES: 'motostock_rw_v3_sales',
+      DEBTS: 'motostock_rw_v3_debts'
+    };
+
+    let state = {
+      parts: [],
+      sales: [],
+      debts: [],
+      cart: [],
+      paymentMethod: 'MTN MoMo',
+      offlineTest: false,
+      activeReceipt: null
+    };
+
+    // =========================================================================
+    // 2. LOCALSTORAGE PERSISTENCE & CONNECTIVITY
+    // =========================================================================
+    function initStorage() {
+      try {
+        const p = localStorage.getItem(KEYS.PARTS);
+        const s = localStorage.getItem(KEYS.SALES);
+        const d = localStorage.getItem(KEYS.DEBTS);
+
+        if (p) {
+          state.parts = JSON.parse(p);
+        } else {
+          state.parts = JSON.parse(JSON.stringify(SEED_PARTS));
+          saveParts();
+        }
+
+        if (s) {
+          state.sales = JSON.parse(s);
+        } else {
+          const today = new Date().toISOString();
+          state.sales = [
+            {
+              id: 'INV-3011',
+              timestamp: today,
+              customer: 'Habimana Eric (RG 319 B)',
+              paymentMethod: 'MTN MoMo',
+              items: [
+                { partId: 'pt-7', name: 'Huile Moteur 20W50 1L (Engine Oil)', qty: 1, price: 5500, cost: 4200 },
+                { partId: 'pt-4', name: 'Bougie (Spark Plug NGK)', qty: 1, price: 3000, cost: 1800 }
+              ],
+              totalAmount: 8500,
+              paidAmount: 8500,
+              totalProfit: 2500,
+              isCredit: false
+            }
+          ];
+          saveSales();
+        }
+
+        if (d) {
+          state.debts = JSON.parse(d);
+        } else {
+          const today = new Date().toISOString();
+          const nextWeek = new Date(Date.now() + 5 * 86400000).toISOString().split('T')[0];
+          state.debts = [
+            {
+              id: 'DBT-101',
+              saleId: 'INV-3012',
+              createdAt: today,
+              customerName: 'Uwimana Patrick',
+              phone: '0783901122',
+              note: 'Umukanishi Nyabugogo - Moto RG 214 A',
+              dueDate: nextWeek,
+              items: [
+                { partId: 'pt-1', name: 'Kit Chaîne (Chain & Sprocket Set)', qty: 1, price: 14500, cost: 11000 }
+              ],
+              totalAmount: 14500,
+              paidAmount: 4500,
+              remainingAmount: 10000,
+              status: 'UNPAID',
+              payments: [
+                { date: today, amount: 4500, method: 'Advance (Cash)' }
+              ]
+            }
+          ];
+          saveDebts();
+        }
+      } catch (err) {
+        showToast('Ikibazo mu gusoma ububiko bwa telefone.', 'error');
+      }
+    }
+
+    function saveParts() {
+      localStorage.setItem(KEYS.PARTS, JSON.stringify(state.parts));
+      stampSavedTime();
+    }
+
+    function saveSales() {
+      localStorage.setItem(KEYS.SALES, JSON.stringify(state.sales));
+      stampSavedTime();
+    }
+
+    function saveDebts() {
+      localStorage.setItem(KEYS.DEBTS, JSON.stringify(state.debts));
+      stampSavedTime();
+      updateBadges();
+    }
+
+    function stampSavedTime() {
+      const el = document.getElementById('last-save-lbl');
+      if (el) {
+        el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+    }
+
+    function updateNetUI() {
+      const online = navigator.onLine && !state.offlineTest;
+      const btn = document.getElementById('net-status-btn');
+      const txt = document.getElementById('net-status-txt');
+      if (online) {
+        btn.className = 'net-pill net-online';
+        txt.textContent = 'Online';
+      } else {
+        btn.className = 'net-pill net-offline';
+        txt.textContent = state.offlineTest ? 'Offline (Test)' : 'Offline (Bikora)';
+      }
+    }
+
+    function toggleOfflineTest() {
+      state.offlineTest = !state.offlineTest;
+      updateNetUI();
+      showToast(
+        state.offlineTest
+          ? 'Offline Mode irakora! Amakuru arakomeza kubikwa muri iyi mashini.'
+          : 'Internet yagarutse (Online).',
+        'info'
+      );
+    }
+
+    window.addEventListener('online', updateNetUI);
+    window.addEventListener('offline', updateNetUI);
+
+    // =========================================================================
+    // 3. HELPERS & NAVIGATION
+    // =========================================================================
+    function formatRWF(n) {
+      return Math.round(Number(n || 0)).toLocaleString('en-US') + ' RWF';
+    }
+
+    function esc(s) {
+      if (!s) return '';
+      return String(s).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function showToast(msg, type = 'info') {
+      const area = document.getElementById('toast-area');
+      const div = document.createElement('div');
+      div.className = 'toast-msg ' + type;
+      div.textContent = msg;
+      area.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openConfirm(title, message, onYes) {
+      document.getElementById('conf-title').textContent = title;
+      document.getElementById('conf-msg').textContent = message;
+      document.getElementById('conf-yes-btn').onclick = () => {
+        closeModal('confirm-modal');
+        onYes();
+      };
+      openModal('confirm-modal');
+    }
+
+    function updateBadges() {
+      const unpaidCount = state.debts.filter(d => d.status === 'UNPAID').length;
+      const dDebt = document.getElementById('d-debt-badge');
+      const mDebt = document.getElementById('m-debt-badge');
+
+      if (unpaidCount > 0) {
+        dDebt.style.display = 'inline-block';
+        dDebt.textContent = unpaidCount;
+        mDebt.style.display = 'flex';
+        mDebt.textContent = unpaidCount;
+      } else {
+        dDebt.style.display = 'none';
+        mDebt.style.display = 'none';
+      }
+
+      const cartQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const dCart = document.getElementById('d-cart-badge');
+      const mCart = document.getElementById('m-cart-badge');
+      if (cartQty > 0) {
+        dCart.style.display = 'inline-block';
+        dCart.textContent = cartQty;
+        mCart.style.display = 'flex';
+        mCart.textContent = cartQty;
+      } else {
+        dCart.style.display = 'none';
+        mCart.style.display = 'none';
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.d-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.m-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'pos') { renderPOS(); renderCart(); }
+      if (tab === 'debts') renderDebts();
+      if (tab === 'inventory') renderInventory();
+      if (tab === 'sales') renderSalesHistory();
+    }
+
+    function jumpToLowStock() {
+      document.getElementById('inv-low-only').checked = true;
+      switchTab('inventory');
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      let stockVal = 0;
+      let stockUnits = 0;
+      const lowItems = [];
+
+      state.parts.forEach(p => {
+        stockVal += p.cost * p.qty;
+        stockUnits += p.qty;
+        if (p.qty <= p.minQty) lowItems.push(p);
+      });
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      let todayCollected = 0;
+      let todayProfit = 0;
+      let todayOrders = 0;
+
+      state.sales.forEach(s => {
+        if (s.timestamp.startsWith(todayStr)) {
+          todayCollected += (s.paidAmount !== undefined ? s.paidAmount : s.totalAmount);
+          todayProfit += s.totalProfit;
+          todayOrders += 1;
+        }
+      });
+
+      const unpaidDebts = state.debts.filter(d => d.status === 'UNPAID');
+      const unpaidTotal = unpaidDebts.reduce((sum, d) => sum + d.remainingAmount, 0);
+
+      document.getElementById('kpi-stock-val').textContent = formatRWF(stockVal);
+      document.getElementById('kpi-stock-sub').textContent = `Pièces ${stockUnits} ziri muri stock`;
+      document.getElementById('kpi-today-cash').textContent = formatRWF(todayCollected);
+      document.getElementById('kpi-today-orders').textContent = `Inyemezabuguzi ${todayOrders} uyu munsi`;
+      document.getElementById('kpi-today-profit').textContent = formatRWF(todayProfit);
+      document.getElementById('kpi-debt-total').textContent = formatRWF(unpaidTotal);
+      document.getElementById('kpi-debt-sub').innerHTML = `Abakiriya ${unpaidDebts.length} bafite ideni &rarr;`;
+      document.getElementById('kpi-low-count').textContent = lowItems.length;
+
+      // Low Stock Preview
+      const lowBox = document.getElementById('dash-low-list');
+      if (lowItems.length === 0) {
+        lowBox.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-muted); font-size:0.84rem;">Stock imeze neza! Nta pièce yenda gushira.</div>`;
+      } else {
+        lowBox.innerHTML = lowItems.map(p => `
+          <div class="row-item">
+            <div>
+              <div style="font-weight:800; font-size:0.86rem;">${esc(p.name)}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${esc(p.model)} • ${esc(p.sku || '-')}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="tag ${p.qty === 0 ? 'tag-rose' : 'tag-amber'}">Hasigaye: ${p.qty}</span>
+              <button class="btn btn-ghost btn-sm" onclick="restockOne('${p.id}')">+1</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Unpaid Debts Preview
+      const debtBox = document.getElementById('dash-debt-list');
+      if (unpaidDebts.length === 0) {
+        debtBox.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-muted); font-size:0.84rem;">Nta deni ritarishyurwa rihari ubu!</div>`;
+      } else {
+        debtBox.innerHTML = unpaidDebts.slice(0, 6).map(d => `
+          <div class="row-item">
+            <div>
+              <div style="font-weight:800; font-size:0.86rem;">${esc(d.customerName)}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${esc(d.phone)} • ${d.items.length} pièces</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="color:var(--rose-400); font-size:0.88rem;">${formatRWF(d.remainingAmount)}</strong>
+              <button class="btn btn-emerald btn-sm" onclick="openRepayModal('${d.id}')">Kwishyura</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      updateBadges();
+    }
+
+    // =========================================================================
+    // 5. POS (GURISHA) & CREDIT CHECKOUT
+    // =========================================================================
+    function renderPOS() {
+      const q = document.getElementById('pos-search').value.toLowerCase().trim();
+      const mod = document.getElementById('pos-model-filter').value;
+
+      const list = state.parts.filter(p => {
+        const matchQ = p.name.toLowerCase().includes(q) || (p.sku && p.sku.toLowerCase().includes(q));
+        const matchM = mod === 'ALL' || p.model === mod;
+        return matchQ && matchM;
+      });
+
+      const grid = document.getElementById('pos-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="card card-body text-center" style="grid-column:1/-1; color:var(--text-muted);">Nta pièce ibonetse.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const out = p.qty <= 0;
+        const inCart = state.cart.find(c => c.partId === p.id);
+        return `
+          <div class="part-card ${out ? 'disabled' : ''}" onclick="${out ? '' : `addToCart('${p.id}')`}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="tag tag-slate">${esc(p.model)}</span>
+                <span style="font-size:0.74rem; font-weight:800; color:${p.qty <= p.minQty ? 'var(--rose-400)' : 'var(--text-muted)'};">
+                  Stock: ${p.qty}
+                </span>
+              </div>
+              <div style="font-weight:800; font-size:0.9rem; margin-top:8px;">${esc(p.name)}</div>
+              <div style="font-family:monospace; font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${esc(p.sku || '')}</div>
+            </div>
+            <div style="margin-top:12px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:900; color:var(--emerald-400); font-size:0.94rem;">${formatRWF(p.price)}</span>
+              ${inCart
+                ? `<span class="tag tag-amber">Mu gatebo: ${inCart.qty}</span>`
+                : `<span class="tag tag-blue">+ Ongera</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToCart(partId) {
+      const part = state.parts.find(p => p.id === partId);
+      if (!part || part.qty <= 0) return;
+
+      const found = state.cart.find(c => c.partId === partId);
+      if (found) {
+        if (found.qty >= part.qty) {
+          showToast(`Ntibishoboka kurenza umubare uri muri stock (${part.qty})!`, 'error');
+          return;
+        }
+        found.qty += 1;
+      } else {
+        state.cart.push({
+          partId: part.id,
+          name: part.name,
+          price: part.price,
+          cost: part.cost,
+          qty: 1
+        });
+      }
+      renderCart();
+      renderPOS();
+    }
+
+    function adjustCartQty(partId, delta) {
+      const idx = state.cart.findIndex(c => c.partId === partId);
+      if (idx === -1) return;
+
+      const part = state.parts.find(p => p.id === partId);
+      const next = state.cart[idx].qty + delta;
+
+      if (next <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (part && next > part.qty) {
+        showToast(`Muri stock harimo ${part.qty} gusa!`, 'error');
+        return;
+      } else {
+        state.cart[idx].qty = next;
+      }
+      renderCart();
+      renderPOS();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      document.getElementById('cred-advance').value = 0;
+      renderCart();
+      renderPOS();
+    }
+
+    function selectPaymentMethod(method) {
+      state.paymentMethod = method;
+      const isCredit = method === 'Ideni (Credit)';
+
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.classList.remove('selected', 'selected-credit');
+        if (btn.dataset.pay === method) {
+          btn.classList.add(isCredit ? 'selected-credit' : 'selected');
+        }
+      });
+
+      document.getElementById('regular-cust-box').style.display = isCredit ? 'none' : 'block';
+      const credBox = document.getElementById('credit-fields-box');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (isCredit) {
+        credBox.classList.add('show');
+        checkoutBtn.className = 'btn btn-rose btn-block';
+        checkoutBtn.innerHTML = '&#128221; Emeza Ideni &amp; Kora Fagitire';
+        updateCreditRemainingPreview();
+      } else {
+        credBox.classList.remove('show');
+        checkoutBtn.className = 'btn btn-emerald btn-block';
+        checkoutBtn.innerHTML = '&#10004; Emeza Igurisha &amp; Kora Fagitire';
+      }
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+    }
+
+    function updateCreditRemainingPreview() {
+      const total = getCartTotal();
+      const adv = Math.max(0, Number(document.getElementById('cred-advance').value || 0));
+      const rem = Math.max(0, total - adv);
+      document.getElementById('cred-balance-preview').textContent = formatRWF(rem);
+    }
+
+    function renderCart() {
+      const box = document.getElementById('pos-cart');
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmt = getCartTotal();
+
+      document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-total').textContent = formatRWF(totalAmt);
+      updateCreditRemainingPreview();
+      updateBadges();
+
+      if (state.cart.length === 0) {
+        box.innerHTML = `<div style="padding:26px 8px; text-align:center; font-size:0.82rem; color:var(--text-muted);">Agatebo karimo ubusa. Kanda kuri pièce ibumoso uyishyiremo.</div>`;
+        return;
+      }
+
+      box.innerHTML = state.cart.map(i => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-bottom:1px solid var(--border);">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(i.name)}</div>
+            <div style="font-size:0.73rem; color:var(--text-muted);">${formatRWF(i.price)} x ${i.qty}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-ghost btn-sm" style="padding:4px 10px;" onclick="adjustCartQty('${i.partId}', -1)">-</button>
+            <strong style="font-size:0.85rem; min-width:18px; text-align:center;">${i.qty}</strong>
+            <button class="btn btn-ghost btn-sm" style="padding:4px 10px;" onclick="adjustCartQty('${i.partId}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitSale() {
+      if (state.cart.length === 0) {
+        showToast('Banza uhitemo nibura pièce imwe yo kugurisha!', 'error');
+        return;
+      }
+
+      const isCredit = state.paymentMethod === 'Ideni (Credit)';
+      const totalAmount = getCartTotal();
+      let totalCost = 0;
+      state.cart.forEach(i => totalCost += i.cost * i.qty);
+      const totalProfit = totalAmount - totalCost;
+
+      let customerLabel = '';
+      let paidNow = totalAmount;
+      let remainingDebt = 0;
+
+      if (isCredit) {
+        const cName = document.getElementById('cred-name').value.trim();
+        const cPhone = document.getElementById('cred-phone').value.trim();
+        const cAdvance = Math.max(0, Number(document.getElementById('cred-advance').value || 0));
+        const cDue = document.getElementById('cred-due').value;
+        const cNote = document.getElementById('cred-note').value.trim();
+
+        if (!cName || !cPhone) {
+          showToast('Andika izina n\'inimero ya telefone y\'ufashe ideni!', 'error');
+          return;
+        }
+        if (cAdvance >= totalAmount) {
+          showToast('Amafaranga yatanzwe mbere angana cyangwa aruta igiteranyo. Hitamo Cash cyangwa MoMo!', 'error');
+          return;
+        }
+
+        paidNow = cAdvance;
+        remainingDebt = totalAmount - cAdvance;
+        customerLabel = `${cName} (${cPhone})`;
+
+        const saleId = 'INV-' + Math.floor(1000 + Math.random() * 9000);
+        const nowIso = new Date().toISOString();
+
+        // Deduct stock
+        state.cart.forEach(ci => {
+          const p = state.parts.find(x => x.id === ci.partId);
+          if (p) p.qty = Math.max(0, p.qty - ci.qty);
+        });
+
+        // Create Debt Record
+        const debtRecord = {
+          id: 'DBT-' + Date.now(),
+          saleId,
+          createdAt: nowIso,
+          customerName: cName,
+          phone: cPhone,
+          dueDate: cDue,
+          note: cNote,
+          items: JSON.parse(JSON.stringify(state.cart)),
+          totalAmount,
+          paidAmount: cAdvance,
+          remainingAmount: remainingDebt,
+          status: 'UNPAID',
+          payments: cAdvance > 0 ? [{ date: nowIso, amount: cAdvance, method: 'Advance (Mbere)' }] : []
+        };
+        state.debts.unshift(debtRecord);
+
+        // Create Sale Record
+        const saleRecord = {
+          id: saleId,
+          timestamp: nowIso,
+          customer: customerLabel,
+          paymentMethod: 'Ideni (Credit)',
+          items: JSON.parse(JSON.stringify(state.cart)),
+          totalAmount,
+          paidAmount: paidNow,
+          remainingDebt,
+          totalProfit,
+          isCredit: true
+        };
+        state.sales.unshift(saleRecord);
+
+        saveParts();
+        saveDebts();
+        saveSales();
+
+        // Reset credit inputs
+        document.getElementById('cred-name').value = '';
+        document.getElementById('cred-phone').value = '';
+        document.getElementById('cred-advance').value = 0;
+        document.getElementById('cred-due').value = '';
+        document.getElementById('cred-note').value = '';
+
+        state.cart = [];
+        renderCart();
+        renderPOS();
+        renderDashboard();
+        showToast(`Ideni rya ${cName} (${formatRWF(remainingDebt)}) ryanditswe!`, 'success');
+        openReceiptModal(saleRecord);
+      } else {
+        const regCust = document.getElementById('pos-reg-customer').value.trim() || 'Umukiriya usanzwe';
+        const saleId = 'INV-' + Math.floor(1000 + Math.random() * 9000);
+        const nowIso = new Date().toISOString();
+
+        state.cart.forEach(ci => {
+          const p = state.parts.find(x => x.id === ci.partId);
+          if (p) p.qty = Math.max(0, p.qty - ci.qty);
+        });
+
+        const saleRecord = {
+          id: saleId,
+          timestamp: nowIso,
+          customer: regCust,
+          paymentMethod: state.paymentMethod,
+          items: JSON.parse(JSON.stringify(state.cart)),
+          totalAmount,
+          paidAmount: totalAmount,
+          remainingDebt: 0,
+          totalProfit,
+          isCredit: false
+        };
+        state.sales.unshift(saleRecord);
+
+        saveParts();
+        saveSales();
+
+        document.getElementById('pos-reg-customer').value = '';
+        state.cart = [];
+        renderCart();
+        renderPOS();
+        renderDashboard();
+        showToast('Igurisha ryemejwe kandi ryabitswe!', 'success');
+        openReceiptModal(saleRecord);
+      }
+    }
+
+    // =========================================================================
+    // 6. DEDICATED AMADENI (CREDIT) MANAGEMENT
+    // =========================================================================
+    function renderDebts() {
+      const q = document.getElementById('debt-search').value.toLowerCase().trim();
+      const statusFilter = document.getElementById('debt-filter-status').value;
+
+      const unpaidList = state.debts.filter(d => d.status === 'UNPAID');
+      const totalUnpaid = unpaidList.reduce((s, d) => s + d.remainingAmount, 0);
+      const totalCollected = state.debts.reduce((s, d) => s + d.paidAmount, 0);
+
+      document.getElementById('debt-kpi-unpaid').textContent = formatRWF(totalUnpaid);
+      document.getElementById('debt-kpi-count').textContent = `Amadeni ${unpaidList.length} atararangira`;
+      document.getElementById('debt-kpi-collected').textContent = formatRWF(totalCollected);
+
+      const filtered = state.debts.filter(d => {
+        const matchQ = d.customerName.toLowerCase().includes(q) || (d.phone && d.phone.includes(q));
+        const matchS = statusFilter === 'ALL' || d.status === statusFilter;
+        return matchQ && matchS;
+      });
+
+      const container = document.getElementById('debts-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card card-body text-center" style="grid-column:1/-1; color:var(--text-muted);">Nta deni ribonetse muri iki cyiciro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(d => {
+        const isPaid = d.status === 'PAID';
+        const itemsText = d.items.map(i => `${i.name} (x${i.qty})`).join(', ');
+        const dateCreated = new Date(d.createdAt).toLocaleDateString();
+
+        return `
+          <div class="debt-card ${isPaid ? 'paid' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <div style="font-size:1.02rem; font-weight:900;">${esc(d.customerName)}</div>
+                <div style="font-size:0.8rem; color:var(--amber-400); font-weight:700;">&#128222; ${esc(d.phone)}</div>
+              </div>
+              <span class="tag ${isPaid ? 'tag-emerald' : 'tag-rose'}">
+                ${isPaid ? '&#10004; YISHYUWE YOSE' : 'IDENI RITARISHYURWA'}
+              </span>
+            </div>
+
+            <div style="font-size:0.8rem; color:var(--text-secondary);">
+              <strong>Pièces:</strong> ${esc(itemsText)}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.74rem; color:var(--text-muted);">
+              <span>Itariki yafatiweho: <strong>${dateCreated}</strong></span>
+              ${d.dueDate ? `<span>Kwishyura: <strong style="color:var(--amber-400);">${esc(d.dueDate)}</strong></span>` : ''}
+              ${d.note ? `<span>Note: <em>${esc(d.note)}</em></span>` : ''}
+            </div>
+
+            <div class="debt-metrics">
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted);">IGITERANYO</div>
+                <div style="font-weight:800; font-size:0.84rem;">${formatRWF(d.totalAmount)}</div>
+              </div>
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted);">YISHYUYE</div>
+                <div style="font-weight:800; font-size:0.84rem; color:var(--emerald-400);">${formatRWF(d.paidAmount)}</div>
+              </div>
+              <div>
+                <div style="font-size:0.68rem; color:var(--text-muted);">ASIGAYEMO</div>
+                <div style="font-weight:900; font-size:0.88rem; color:${isPaid ? 'var(--emerald-400)' : 'var(--rose-400)'};">${formatRWF(d.remainingAmount)}</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px;">
+              ${!isPaid ? `
+                <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="openRepayModal('${d.id}')">
+                  &#128176; Kwishyura Ideni
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="payFullDebtInstant('${d.id}')">
+                  Yishyuye Yose
+                </button>
+                <button class="btn btn-blue btn-sm" onclick="copyDebtReminderWhatsApp('${d.id}')" title="Koporora ubutumwa bwo kwishyuza kuri WhatsApp/SMS">
+                  &#128172; Kwishyuza (WhatsApp)
+                </button>
+              ` : `
+                <span style="font-size:0.78rem; color:var(--emerald-400); font-weight:700;">Iri deni ryararangiye kwishyurwa.</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRepayModal(debtId) {
+      const d = state.debts.find(x => x.id === debtId);
+      if (!d || d.status === 'PAID') return;
+
+      document.getElementById('repay-debt-id').value = d.id;
+      document.getElementById('repay-cust-name').textContent = d.customerName;
+      document.getElementById('repay-cust-phone').textContent = d.phone;
+      document.getElementById('repay-remaining-lbl').textContent = formatRWF(d.remainingAmount);
+      document.getElementById('repay-amount').value = d.remainingAmount;
+      document.getElementById('repay-amount').max = d.remainingAmount;
+      openModal('repay-modal');
+    }
+
+    function processDebtRepayment(e) {
+      e.preventDefault();
+      const debtId = document.getElementById('repay-debt-id').value;
+      const amt = Number(document.getElementById('repay-amount').value || 0);
+      const method = document.getElementById('repay-method').value;
+
+      const d = state.debts.find(x => x.id === debtId);
+      if (!d) return;
+
+      if (amt <= 0 || amt > d.remainingAmount) {
+        showToast(`Andika amafaranga ari hagati ya 100 RWF na ${formatRWF(d.remainingAmount)}`, 'error');
+        return;
+      }
+
+      applyRepaymentToDebt(d, amt, method);
+      closeModal('repay-modal');
+    }
+
+    function payFullDebtInstant(debtId) {
+      const d = state.debts.find(x => x.id === debtId);
+      if (!d) return;
+      openConfirm(
+        'Emeza ko Yishyuye Yose',
+        `Umukiriya "${d.customerName}" yishyuye ideni ryose risigaye rya ${formatRWF(d.remainingAmount)}?`,
+        () => applyRepaymentToDebt(d, d.remainingAmount, 'Cash / MoMo')
+      );
+    }
+
+    function applyRepaymentToDebt(debt, amountPaid, method) {
+      const nowIso = new Date().toISOString();
+      debt.paidAmount += amountPaid;
+      debt.remainingAmount = Math.max(0, debt.totalAmount - debt.paidAmount);
+      debt.payments.push({ date: nowIso, amount: amountPaid, method });
+
+      if (debt.remainingAmount === 0) {
+        debt.status = 'PAID';
+      }
+
+      // Also update linked sale or log collection so today's revenue increases
+      const linkedSale = state.sales.find(s => s.id === debt.saleId);
+      if (linkedSale) {
+        linkedSale.paidAmount = (linkedSale.paidAmount || 0) + amountPaid;
+        linkedSale.remainingDebt = debt.remainingAmount;
+        if (debt.remainingAmount === 0) {
+          linkedSale.paymentMethod = `Ideni (Ryishyuwe - ${method})`;
+        }
+      }
+
+      saveDebts();
+      saveSales();
+      renderDebts();
+      renderDashboard();
+      showToast(
+        debt.remainingAmount === 0
+          ? `Ideni rya ${debt.customerName} ryishyuwe ryose!`
+          : `Hakiriwe ${formatRWF(amountPaid)}. Hasigaye ${formatRWF(debt.remainingAmount)}.`,
+        'success'
+      );
+    }
+
+    function copyDebtReminderWhatsApp(debtId) {
+      const d = state.debts.find(x => x.id === debtId);
+      if (!d) return;
+
+      const itemsSummary = d.items.map(i => `${i.name} (x${i.qty})`).join(', ');
+      const msg = [
+        `Muraho neza *${d.customerName}*,`,
+        `Tubibutsa ko mufite ideni muri *MotoStock Rwanda* ku bikoresho bya moto mwafashe (${itemsSummary}).`,
+        `• Igiteranyo cyose: ${formatRWF(d.totalAmount)}`,
+        `• Ayamaze kwishyurwa: ${formatRWF(d.paidAmount)}`,
+        `• *Ideni risigaye: ${formatRWF(d.remainingAmount)}*`,
+        d.dueDate ? `• Itariki yo kwishyura: ${d.dueDate}` : '',
+        `Murakoze cyane, tubifurije akazi keza!`
+      ].filter(Boolean).join('\n');
+
+      copyTextToClipboard(msg, 'Ubutumwa bwo kwishyuza bwakoporowe! Kora Paste kuri WhatsApp cyangwa SMS.');
+    }
+
+    // =========================================================================
+    // 7. INVENTORY (STOCK)
+    // =========================================================================
+    function renderInventory() {
+      const q = document.getElementById('inv-search').value.toLowerCase().trim();
+      const mod = document.getElementById('inv-model-filter').value;
+      const lowOnly = document.getElementById('inv-low-only').checked;
+
+      const list = state.parts.filter(p => {
+        const matchQ = p.name.toLowerCase().includes(q) || (p.sku && p.sku.toLowerCase().includes(q));
+        const matchM = mod === 'ALL' || p.model === mod;
+        const matchLow = !lowOnly || p.qty <= p.minQty;
+        return matchQ && matchM && matchLow;
+      });
+
+      const tbody = document.getElementById('inv-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center" style="padding:26px; color:var(--text-muted);">Nta pièce ibonetse.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const isLow = p.qty <= p.minQty;
+        const badge = p.qty === 0 ? 'tag-rose' : (isLow ? 'tag-amber' : 'tag-emerald');
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:800;">${esc(p.name)}</div>
+              <div style="font-family:monospace; font-size:0.73rem; color:var(--text-muted);">${esc(p.sku || 'Nta kode')}</div>
+            </td>
+            <td><span class="tag tag-slate">${esc(p.model)}</span></td>
+            <td class="text-right" style="color:var(--text-muted);">${formatRWF(p.cost)}</td>
+            <td class="text-right" style="font-weight:800;">${formatRWF(p.price)}</td>
+            <td class="text-center"><span class="tag ${badge}">${p.qty} ${isLow ? '(!)' : ''}</span></td>
+            <td class="text-right" style="white-space:nowrap;">
+              <button class="btn btn-ghost btn-sm" onclick="restockOne('${p.id}')" title="Ongeraho +1">+1</button>
+              <button class="btn btn-ghost btn-sm" onclick="openPartModal('${p.id}')">Hindura</button>
+              <button class="btn btn-rose btn-sm" onclick="deletePart('${p.id}')">&times;</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function restockOne(id) {
+      const p = state.parts.find(x => x.id === id);
+      if (!p) return;
+      p.qty += 1;
+      saveParts();
+      renderInventory();
+      renderDashboard();
+      showToast(`Hongeweho +1 kuri "${p.name}" (Stock: ${p.qty})`, 'success');
+    }
+
+    function openPartModal(id = null) {
+      document.getElementById('part-form').reset();
+      if (id) {
+        const p = state.parts.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('part-modal-hdr').textContent = 'Hindura Pièce';
+        document.getElementById('p-id').value = p.id;
+        document.getElementById('p-name').value = p.name;
+        document.getElementById('p-model').value = p.model;
+        document.getElementById('p-sku').value = p.sku || '';
+        document.getElementById('p-cost').value = p.cost;
+        document.getElementById('p-price').value = p.price;
+        document.getElementById('p-qty').value = p.qty;
+        document.getElementById('p-min').value = p.minQty;
+      } else {
+        document.getElementById('part-modal-hdr').textContent = 'Ongeramo Pièce Nshya';
+        document.getElementById('p-id').value = '';
+        document.getElementById('p-min').value = 5;
+      }
+      openModal('part-modal');
+    }
+
+    function savePart(e) {
+      e.preventDefault();
+      const id = document.getElementById('p-id').value;
+      const obj = {
+        name: document.getElementById('p-name').value.trim(),
+        model: document.getElementById('p-model').value,
+        sku: document.getElementById('p-sku').value.trim(),
+        cost: Number(document.getElementById('p-cost').value),
+        price: Number(document.getElementById('p-price').value),
+        qty: Number(document.getElementById('p-qty').value),
+        minQty: Number(document.getElementById('p-min').value)
+      };
+
+      if (id) {
+        const idx = state.parts.findIndex(x => x.id === id);
+        if (idx !== -1) state.parts[idx] = { ...state.parts[idx], ...obj };
+        showToast('Pièce yahinduwe neza!', 'success');
+      } else {
+        obj.id = 'pt-' + Date.now();
+        state.parts.unshift(obj);
+        showToast('Pièce nshya yongewe muri stock!', 'success');
+      }
+
+      saveParts();
+      closeModal('part-modal');
+      renderInventory();
+      renderDashboard();
+    }
+
+    function deletePart(id) {
+      const p = state.parts.find(x => x.id === id);
+      if (!p) return;
+      openConfirm('Siba Pièce?', `Uremeza ko ushaka gusiba "${p.name}" burundu muri stock?`, () => {
+        state.parts = state.parts.filter(x => x.id !== id);
+        saveParts();
+        renderInventory();
+        renderDashboard();
+        showToast('Pièce yasibwe.', 'info');
+      });
+    }
+
+    // =========================================================================
+    // 8. SALES HISTORY & RECEIPT
+    // =========================================================================
+    function renderSalesHistory() {
+      const dFilter = document.getElementById('sales-date-filter').value;
+      const list = state.sales.filter(s => !dFilter || s.timestamp.startsWith(dFilter));
+
+      const box = document.getElementById('sales-history-list');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="card card-body text-center" style="color:var(--text-muted);">Nta mateka y'ibyagurishijwe abonetse.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(s => {
+        const dt = new Date(s.timestamp);
+        const timeStr = dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const summary = s.items.map(i => `${i.name} (x${i.qty})`).join(', ');
+
+        return `
+          <div class="card card-body" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
+                <span class="tag tag-slate" style="font-family:monospace;">${esc(s.id)}</span>
+                <span style="font-size:0.75rem; color:var(--text-muted);">${timeStr}</span>
+                <span class="tag ${s.isCredit && s.remainingDebt > 0 ? 'tag-rose' : 'tag-emerald'}">${esc(s.paymentMethod)}</span>
+              </div>
+              <div style="font-weight:800; font-size:0.9rem;">${esc(s.customer)}</div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${esc(summary)}</div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="text-right">
+                <div style="font-weight:900; font-size:1rem; color:var(--emerald-400);">${formatRWF(s.totalAmount)}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">Inyungu: +${formatRWF(s.totalProfit)}</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick='openReceiptModal(${JSON.stringify(s).replace(/'/g, "&#39;")})'>Fagitire</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openReceiptModal(sale) {
+      state.activeReceipt = sale;
+      document.getElementById('rec-id').textContent = sale.id;
+      document.getElementById('rec-date').textContent = new Date(sale.timestamp).toLocaleString();
+      document.getElementById('rec-cust').textContent = sale.customer;
+      document.getElementById('rec-pay').textContent = sale.paymentMethod;
+      document.getElementById('rec-total').textContent = formatRWF(sale.totalAmount);
+
+      document.getElementById('rec-items').innerHTML = sale.items.map(i => `
+        <div style="display:flex; justify-content:space-between;">
+          <span>${esc(i.name)} <strong>x${i.qty}</strong></span>
+          <strong>${formatRWF(i.price * i.qty)}</strong>
+        </div>
+      `).join('');
+
+      const credBox = document.getElementById('rec-credit-summary');
+      if (sale.isCredit) {
+        credBox.style.display = 'block';
+        document.getElementById('rec-paid-amt').textContent = formatRWF(sale.paidAmount || 0);
+        document.getElementById('rec-bal-amt').textContent = formatRWF(sale.remainingDebt || 0);
+      } else {
+        credBox.style.display = 'none';
+      }
+
+      openModal('receipt-modal');
+    }
+
+    function copyReceiptWhatsApp() {
+      const s = state.activeReceipt;
+      if (!s) return;
+
+      const lines = [
+        `*MOTOSTOCK RWANDA - INYEMEZABUGUZI*`,
+        `Fagitire: ${s.id}`,
+        `Itariki: ${new Date(s.timestamp).toLocaleString()}`,
+        `Umukiriya: ${s.customer}`,
+        `Ubwishyu: ${s.paymentMethod}`,
+        `------------------------`,
+        ...s.items.map(i => `• ${i.name} (x${i.qty}): ${formatRWF(i.price * i.qty)}`),
+        `------------------------`,
+        `*IGITERANYO: ${formatRWF(s.totalAmount)}*`,
+        ...(s.isCredit ? [
+          `Ayatanzwe mbere: ${formatRWF(s.paidAmount || 0)}`,
+          `*Ideni risigaye: ${formatRWF(s.remainingDebt || 0)}*`
+        ] : []),
+        `Murakoze guhaha iwacu!`
+      ].join('\n');
+
+      copyTextToClipboard(lines, 'Inyemezabuguzi yakoporowe! Kora Paste kuri WhatsApp.');
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMessage, 'success');
+    }
+
+    // =========================================================================
+    // 9. JSON BACKUP & RESTORE
+    // =========================================================================
+    function exportBackupJSON() {
+      const data = {
+        app: 'MotoStock Rwanda',
+        version: '3.0',
+        exportedAt: new Date().toISOString(),
+        parts: state.parts,
+        sales: state.sales,
+        debts: state.debts
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dStr = new Date().toISOString().split('T')[0];
+      a.href = url;
+      a.download = `MotoStock_Rwanda_Backup_${dStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Dosiye ya Backup (.json) yavuyemo neza!', 'success');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.parts) || !Array.isArray(parsed.sales)) {
+            throw new Error('Invalid file');
+          }
+          state.parts = parsed.parts;
+          state.sales = parsed.sales;
+          state.debts = Array.isArray(parsed.debts) ? parsed.debts : [];
+          saveParts();
+          saveSales();
+          saveDebts();
+          renderDashboard();
+          showToast('Amakuru yose yagaruwe neza!', 'success');
+          switchTab('dashboard');
+        } catch (err) {
+          showToast('Iyi dosiye ntabwo ari backup yemewe ya MotoStock Rwanda.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function resetDemo() {
+      localStorage.removeItem(KEYS.PARTS);
+      localStorage.removeItem(KEYS.SALES);
+      localStorage.removeItem(KEYS.DEBTS);
+      initStorage();
+      renderDashboard();
+      showToast('Amakuru y\'urugero yasubijweho.', 'info');
+    }
+
+    // =========================================================================
+    // 10. INLINE PWA MANIFEST & SERVICE WORKER
+    // =========================================================================
+    let deferredPrompt = null;
+
+    function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#090d16"/><path d="M352 160a86 86 0 0 0-114 114L134 378a28 28 0 0 0 40 40l104-104a86 86 0 0 0 114-114l-48 48-34-34 42-54z" fill="#f59e0b"/></svg>`;
+      const iconUri = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+      const manifest = {
+        name: 'MotoStock Rwanda - Stock, POS & Amadeni',
+        short_name: 'MotoStock RW',
+        start_url: './',
+        display: 'standalone',
+        background_color: '#090d16',
+        theme_color: '#090d16',
+        icons: [
+          { src: iconUri, sizes: '192x192', type: 'image/svg+xml' },
+          { src: iconUri, sizes: '512x512', type: 'image/svg+xml' }
+        ]
+      };
+
+      const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(mBlob));
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE = 'motostock-rw-v3';
+          self.addEventListener('install', (e) => {
+            e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./'])).catch(() => {}));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            e.respondWith(
+              caches.match(e.request).then((cached) => {
+                const net = fetch(e.request).then((res) => {
+                  if (res && res.status === 200 && e.request.method === 'GET') {
+                    const copy = res.clone();
+                    caches.open(CACHE).then((c) => c.put(e.request, copy));
+                  }
+                  return res;
+                }).catch(() => cached);
+                return cached || net;
+              })
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const b = document.getElementById('pwa-install-banner');
+      if (b) b.style.display = 'block';
+    });
+
+    async function triggerNativePWAInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        showToast('MotoStock Rwanda yashyizwe kuri telefone/PC yawe!', 'success');
+      }
+      deferredPrompt = null;
+      document.getElementById('pwa-install-banner').style.display = 'none';
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      setupPWA();
+      initStorage();
+      updateNetUI();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
